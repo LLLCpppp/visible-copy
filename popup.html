@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>可见内容复制</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="image-picker.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/copy-48.png" width="32" height="32" alt="">
+      <h1>可见内容复制</h1>
+    </header>
+
+    <section class="actions" aria-label="复制选项">
+      <div class="selection-setting">
+        <div>
+          <label id="selection-label" for="toggle-selection">允许选中文字</label>
+          <p id="selection-help">开启后拖动选中文字，再打开扩展复制。</p>
+        </div>
+        <button id="toggle-selection" class="switch" type="button" role="switch"
+          aria-checked="false" aria-labelledby="selection-label" aria-describedby="selection-help" disabled>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="action-buttons">
+        <button id="copy-selection" class="primary" type="button" disabled>复制选中文字</button>
+        <button id="open-image-picker" type="button" disabled>框选图片</button>
+      </div>
+    </section>
+
+    <section id="image-picker" aria-label="图片预览" hidden></section>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

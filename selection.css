@@ -1,0 +1,16 @@
+/* The popup injects this at user origin to override page selection styles. */
+:root[data-visible-copy-selection] :where(body, body *):not(:where(
+  input,
+  textarea,
+  select,
+  option,
+  button,
+  button *,
+  [role="textbox"],
+  [role="textbox"] *,
+  [contenteditable]:not([contenteditable="false"]),
+  [contenteditable]:not([contenteditable="false"]) *
+)) {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}

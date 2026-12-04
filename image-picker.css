@@ -1,0 +1,86 @@
+#image-picker:not([hidden]) {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.image-picker-header,
+.image-picker-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.image-picker-instructions,
+.image-picker-dimensions {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.image-picker-dimensions {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+button.image-picker-close {
+  display: grid;
+  width: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  place-items: center;
+  background: transparent;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1;
+}
+
+.image-picker-preview {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+}
+
+.image-picker-stage {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.image-picker-stage img {
+  display: block;
+  max-width: 100%;
+  /* Leave room for both sets of controls inside the extension popup. */
+  max-height: 238px;
+}
+
+.image-picker-selection {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid white;
+  /* The stage clips the outer shadow to dim the area outside the selection. */
+  box-shadow: 0 0 0 1px var(--accent), 0 0 0 9999px rgb(0 0 0 / 44%);
+  pointer-events: none;
+}
+
+button.image-picker-copy {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink, white);
+}
+
+button.image-picker-copy:disabled {
+  opacity: 0.55;
+}
