@@ -19,7 +19,9 @@
       <div class="selection-setting">
         <div>
           <label id="selection-label" for="toggle-selection">允许选中文字</label>
-          <p id="selection-help">开启后拖动选中文字，再打开扩展复制。</p>
+          <p id="selection-help">
+            <span id="selection-warning" class="selection-warning">只选屏幕内无遮挡的文字</span>，再打开扩展复制。
+          </p>
         </div>
         <button id="toggle-selection" class="switch" type="button" role="switch"
           aria-checked="false" aria-labelledby="selection-label" aria-describedby="selection-help" disabled>
@@ -27,7 +29,9 @@
         </button>
       </div>
       <div class="action-buttons">
-        <button id="copy-selection" class="primary" type="button" disabled>复制选中文字</button>
+        <button id="copy-selection" class="primary" type="button" aria-describedby="selection-warning" disabled>
+          复制选中文字
+        </button>
         <button id="open-image-picker" type="button" disabled>框选图片</button>
       </div>
     </section>

@@ -74,13 +74,19 @@ async function toggleSelectionMode() {
 }
 
 async function copySelection() {
-  const text = await runOnPage(() => globalThis.visibleCopyPage.getSelectedText());
-  if (!text.trim()) {
-    showStatus('请先选中当前屏幕里的文字。有需要时先开启「允许选中文字」。');
+  const selection = await runOnPage(() => globalThis.visibleCopyPage.getSelectedText());
+  if (selection.status !== 'ok') {
+    const unavailable = selection.status === 'unavailable';
+    showStatus(
+      unavailable
+        ? '选区未通过可见性检查。请先选中屏幕内无遮挡的一小段正文。'
+        : '没有读取到选区。请先在网页上拖出高亮，再打开扩展复制。',
+      unavailable ? 'error' : '',
+    );
     return;
   }
   // Writing from the popup avoids dispatching the webpage's copy event.
-  await navigator.clipboard.writeText(text);
+  await navigator.clipboard.writeText(selection.text);
   showStatus('文字已复制。', 'success');
 }
 

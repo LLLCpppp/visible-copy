@@ -34,8 +34,7 @@
 
   function rectIsExposed(rect, element) {
     const { clientWidth, clientHeight } = document.documentElement;
-    if (rect.width <= 0 || rect.height <= 0 || rect.left < 0 || rect.top < 0 ||
-        rect.right > clientWidth || rect.bottom > clientHeight) {
+    if (rect.left < 0 || rect.top < 0 || rect.right > clientWidth || rect.bottom > clientHeight) {
       return false;
     }
 
@@ -80,7 +79,9 @@
       }
     }
 
-    return Array.from(rects).every((rect) => rectIsExposed(rect, element));
+    // Line breaks produce zero-area rectangles. A text node scaled to zero has no drawable area.
+    const drawnRects = Array.from(rects).filter(({ width, height }) => width > 0 && height > 0);
+    return drawnRects.length > 0 && drawnRects.every((rect) => rectIsExposed(rect, element));
   }
 
   function rangeIsExposed(range) {
@@ -115,14 +116,15 @@
 
   function getSelectedText() {
     const selection = document.getSelection();
-    if (!selection || selection.isCollapsed) return '';
+    if (!selection || selection.isCollapsed) return { status: 'empty' };
 
     for (let index = 0; index < selection.rangeCount; index += 1) {
-      if (!rangeIsExposed(selection.getRangeAt(index))) return '';
+      if (!rangeIsExposed(selection.getRangeAt(index))) return { status: 'unavailable' };
     }
 
     // Preserve Chromium's rendered whitespace without dispatching the page's copy event.
-    return selection.toString();
+    const text = selection.toString();
+    return text.trim() ? { status: 'ok', text } : { status: 'empty' };
   }
 
   globalThis.visibleCopyPage = Object.freeze({

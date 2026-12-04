@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "可见内容复制",
   "description": "复制当前网页中选中的文字，或框选当前屏幕中的图片。",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "permissions": ["activeTab", "scripting", "clipboardWrite"],
   "icons": {
     "16": "icons/copy-16.png",

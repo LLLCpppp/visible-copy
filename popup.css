@@ -79,6 +79,11 @@ h1 {
   font-size: 12px;
 }
 
+.selection-setting .selection-warning {
+  color: var(--error);
+  font-weight: 650;
+}
+
 .action-buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;
